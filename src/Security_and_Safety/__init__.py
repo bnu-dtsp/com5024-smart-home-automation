@@ -1,5 +1,2 @@
-from . import Security
+from src.Security_and_Safety import Security
 
-Home1 = Security.securitySensors()
-
-Home1.motion_detected = True

@@ -1,14 +1,16 @@
 
 class securitySensors:
-    def __init__(self):
+    def __init__(self, name = "Home Security System"):
+        self.name = name
         self.motion_detected = False
         self.door1_open = False
         self.door2_open = False
         self.window1_open = False
         self.window2_open = False
 
-def example_feature() -> str:
-    return "Example feature - executed"
+    def example_feature(self) -> str:
+        return f"Example feature - executed for {self.name}"
 
 if __name__ == "__main__":
-    print(example_feature())
+    home_security = securitySensors()
+    print(home_security.example_feature())
