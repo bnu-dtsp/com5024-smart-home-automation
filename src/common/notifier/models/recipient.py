@@ -1,10 +1,10 @@
-from enum import Enum
+from enum import StrEnum
 
 from src.common.notifier.models.notifier import Notifier
 from src.common.notifier.models.push_notifier import PushNotifier
 
 
-class RecipientRole(Enum):
+class RecipientRole(StrEnum):
     HOMEOWNER = "homeowner"
     FAMILY = "family"
     ARC = "arc"
