@@ -72,3 +72,59 @@ class OccupancyMonitor:
         # Intentionally returns occupied if sensor state is unknown to prevent fire suppression systems activating
         # with people inside.
         return self.get_occupancy() == OccupancyState.UNOCCUPIED
+
+    @staticmethod
+    def demo_occupancy():
+        print("Instantiating Sensors...")
+        sensor_1, sensor_2, sensor_3 = Sensor("Sensor 1"), Sensor("Sensor 2"), Sensor("Sensor 3")
+        monitor = OccupancyMonitor([sensor_1, sensor_2, sensor_3])
+        print("Which situation would you like to demo?")
+        print("1. Occupied")
+        print("2. Unoccupied")
+        print("3. Unknown (Sensor Failure)")
+        user_choice: str = "0"
+        while user_choice not in ["1", "2", "3"]:
+            user_choice = input("(1, 2, 3) > ")
+        print("Instantiating Sensor Readings...")
+        if user_choice == "1":
+            monitor.record_reading(
+                SensorReading(sensor_1, True, datetime.datetime.now() - datetime.timedelta(hours=1))
+            )
+            monitor.record_reading(
+                SensorReading(sensor_2, False, datetime.datetime.now() - datetime.timedelta(hours=1, minutes=30))
+            )
+            monitor.record_reading(
+                SensorReading(sensor_3, True, datetime.datetime.now() - datetime.timedelta(hours=0, minutes=30))
+            )
+        elif user_choice == "2":
+            monitor.record_reading(
+                SensorReading(sensor_1, False, datetime.datetime.now() - datetime.timedelta(hours=1))
+            )
+            monitor.record_reading(
+                SensorReading(sensor_2, False, datetime.datetime.now() - datetime.timedelta(hours=1, minutes=30))
+            )
+            monitor.record_reading(
+                SensorReading(sensor_3, False, datetime.datetime.now() - datetime.timedelta(hours=0, minutes=30))
+            )
+        else:
+            monitor.record_reading(
+                SensorReading(sensor_1, False, datetime.datetime.now() - datetime.timedelta(hours=2, minutes=30))
+            )
+            monitor.record_reading(
+                SensorReading(sensor_2, False, datetime.datetime.now() - datetime.timedelta(hours=1, minutes=30))
+            )
+            monitor.record_reading(
+                SensorReading(sensor_3, False, datetime.datetime.now() - datetime.timedelta(hours=0, minutes=30))
+            )
+        readings = monitor.get_sensor_details()
+        print("Readings:\n")
+        for sensor in readings:
+            formatted_time: str = "N/A"
+            if sensor["last_reading"]:
+                formatted_time = sensor['last_reading'].strftime('%Y-%m-%d %H:%M:%S')
+            print(f"Sensor       : {sensor['sensor']}")
+            print(f"State        : {sensor['state']}")
+            print(f"Last Reading : {formatted_time}")
+            print()
+        print(f"Home Occupancy Status : {monitor.get_occupancy()}")
+        print(f"Home Unoccupied       : {monitor.is_unoccupied()}")
