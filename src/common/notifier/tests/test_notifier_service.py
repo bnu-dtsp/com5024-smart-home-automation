@@ -1,5 +1,5 @@
-from common.notifier.models.email_notifier import EmailNotifier
-from common.notifier.models.sms_notifier import SMSNotifier
+from src.common.notifier.models.email_notifier import EmailNotifier
+from src.common.notifier.models.sms_notifier import SMSNotifier
 from src.common.notifier.notifier_service import NotifierService
 from src.common.notifier.models.recipient import Recipient, RecipientRole
 

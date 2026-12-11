@@ -1,9 +1,9 @@
-from common.notifier.exceptions.notification_error import NotificationError
-from common.notifier.models.notifier import Notifier
+from src.common.notifier.exceptions.notification_error import NotificationError
+from src.common.notifier.models.notifier import Notifier
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from common.notifier.models.recipient import Recipient
+    from src.common.notifier.models.recipient import Recipient
 
 
 class SMSNotifier(Notifier):

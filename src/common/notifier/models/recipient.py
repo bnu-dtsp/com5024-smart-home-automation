@@ -1,7 +1,7 @@
 from enum import Enum
 
-from common.notifier.models.notifier import Notifier
-from common.notifier.models.push_notifier import PushNotifier
+from src.common.notifier.models.notifier import Notifier
+from src.common.notifier.models.push_notifier import PushNotifier
 
 
 class RecipientRole(Enum):

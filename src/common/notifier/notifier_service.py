@@ -1,11 +1,11 @@
 from typing import TypedDict, Optional, NotRequired
 
-from common.notifier.exceptions.notification_error import NotificationError
-from common.notifier.models.email_notifier import EmailNotifier
-from common.notifier.models.notifier import Notifier
-from common.notifier.models.push_notifier import PushNotifier
-from common.notifier.models.recipient import Recipient
-from common.notifier.models.sms_notifier import SMSNotifier
+from src.common.notifier.exceptions.notification_error import NotificationError
+from src.common.notifier.models.email_notifier import EmailNotifier
+from src.common.notifier.models.notifier import Notifier
+from src.common.notifier.models.push_notifier import PushNotifier
+from src.common.notifier.models.recipient import Recipient
+from src.common.notifier.models.sms_notifier import SMSNotifier
 
 
 class NotifierServiceResponse(TypedDict):
