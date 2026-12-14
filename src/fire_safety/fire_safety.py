@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from src.fire_safety.models.fire_safety_response import FireSafetyResponse
 
 
 class FireDetector:
@@ -8,13 +8,6 @@ class FireDetector:
             raise ValueError("Smoke and heat readings must be True or False.")
 
         return smoke_detected and heat_detected
-
-
-@dataclass
-class FireSafetyResponse:
-    evacuation_alert: bool
-    sprinklers_active: bool
-    warning: str | None = None
 
 
 class FireSafetySystem:
