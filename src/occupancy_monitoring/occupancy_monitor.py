@@ -1,16 +1,11 @@
 import datetime
-from typing import TypedDict, Optional
+from typing import Optional
 
 from src.occupancy_monitoring.exceptions.sensor_error import SensorError
 from src.occupancy_monitoring.models.occupancy_state import OccupancyState
 from src.occupancy_monitoring.models.sensor import Sensor
 from src.occupancy_monitoring.models.sensor_reading import SensorReading
-
-
-class SensorDetails(TypedDict):
-    sensor: str
-    state: OccupancyState
-    last_reading: Optional[datetime.datetime]
+from src.occupancy_monitoring.models.sensor_details import SensorDetails
 
 
 class OccupancyMonitor:
