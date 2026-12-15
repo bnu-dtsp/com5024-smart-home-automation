@@ -262,3 +262,12 @@ def test_record_reading_from_unregistered_sensor_raises_error():
         monitor.record_reading(
             SensorReading(Sensor("Unregistered Sensor"), True, datetime.datetime.now())
         )
+
+
+def test_record_reading_timestamp_validation():
+    monitor = OccupancyMonitor(SENSORS)
+
+    with pytest.raises(SensorError):
+        monitor.record_reading(
+            SensorReading(SENSORS[0], True, datetime.datetime.now() + datetime.timedelta(hours=1, minutes=30))
+        )

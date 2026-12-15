@@ -21,6 +21,8 @@ class OccupancyMonitor:
     def record_reading(self, reading: SensorReading):
         if reading.sensor not in self.sensor_readings:
             raise SensorError(f"Reading from {reading.sensor.label} not part of sensor list")
+        elif reading.timestamp > datetime.datetime.now():
+            raise SensorError(f"Reading from {reading.sensor.label} at {reading.timestamp} not valid time")
         self.sensor_readings[reading.sensor].append(reading)
 
     def get_sensor_details(self) -> list[SensorDetails]:
