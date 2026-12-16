@@ -24,10 +24,10 @@ class Scheduler():
     def apply_schedule(self, time_now: time):
         schedule_to_apply = self.get_active_schedule(time_now)
         if schedule_to_apply:
-            Thermostat.set_temperature(self.thermostat, schedule_to_apply.temperature)
-            Thermostat.turn_heating_on_off(self.thermostat, True)
+            self.thermostat.set_temperature(schedule_to_apply.temperature)
+            self.thermostat.turn_heating_on_off(True)
         else:
-            Thermostat.turn_heating_on_off(self.thermostat, False)
+            self.thermostat.turn_heating_on_off(False)
 
     def add_schedule(self, schedule: Schedule):
         temperature = schedule.temperature
