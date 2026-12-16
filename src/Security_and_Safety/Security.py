@@ -1,9 +1,19 @@
 import sys
 import time as Time
 
+from src.common.notifier.models.recipient import Recipient, RecipientRole
+from src.common.notifier.notifier_service import NotifierService
+
+
 class securitySensors:
     def __init__(self, name = "Home Security System"):
+        exampleRecipient = Recipient(
+            name="Homeowner",
+            role=RecipientRole.HOMEOWNER,
+            email="homeowner@example.com",
+        )
         self.name = name
+        self.recipient = exampleRecipient
         self.motionDetected = False
         self.door1Open = False
         self.door2Open = False
@@ -11,6 +21,7 @@ class securitySensors:
         self.window2Open = False
         self.alarmTriggered = False
         self.alarmDisabled = False
+        self.notifier = NotifierService()
 
     def clearSensors(self):
         self.motionDetected = False
@@ -19,12 +30,12 @@ class securitySensors:
         self.window1Open = False
         self.window2Open = False
 
-
-    def example_feature(self):
-        print(f"{self.name} is operational. All sensors are functioning properly.\n Actions: \nMotion Sensor: 'm'\nDoor 1: '1'\nDoor 2: '2'\nWindow 1: 'o'\nWindow 2: 'p'\nOccupant acknowledgment: 'd'\n")
-        choice = input("Enter your choice as a string of characters: ")
-        choice = choice.lower().strip()
-        self.processSensors(choice)
+    def soundAlarm(self):
+        print("Alarm sounding! The authorities will be notified.")
+        self.notifier.notify(
+            self.recipient,
+            "Security Alert: Alarm triggered! Authorities have been notified.",
+        )
 
     def processSensors(self, choice):
         NotificationText = ""
@@ -61,11 +72,16 @@ class securitySensors:
                     print("Occupant acknowledgment received. Alarm disabled.")
                 else:
                     self.alarmTriggered = True
-                    print("Alarm sounding! The authorities will be notified.")
+                    self.soundAlarm()
             else:
-                print("Alarm sounding! The authorities will be notified.")
+                self.alarmTriggered = True
+                self.soundAlarm()
 
-
+    def example_feature(self):
+        print(f"{self.name} is operational. All sensors are functioning properly.\n Actions: \nMotion Sensor: 'm'\nDoor 1: '1'\nDoor 2: '2'\nWindow 1: 'o'\nWindow 2: 'p'\nOccupant acknowledgment: 'd'\n")
+        choice = input("Enter your choice as a string of characters: ")
+        choice = choice.lower().strip()
+        self.processSensors(choice)
 
 if __name__ == "__main__":
     home_security = securitySensors()
