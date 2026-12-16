@@ -1,4 +1,5 @@
 import src.Security_and_Safety.Security as Security
+from src.appliance_scheduling.appliance_scheduling import ApplianceScheduling
 from src.occupancy_monitoring.occupancy_monitor import OccupancyMonitor
 
 
@@ -14,7 +15,7 @@ def main():
         # functionality related to Fire Safety
     elif response == "3":
         print("You selected Appliance Scheduling.")
-        # functionality related to Appliance Scheduling
+        ApplianceScheduling.demo_appliance_scheduling()
     elif response == "4":
         print("You selected Occupancy Detection.")
         OccupancyMonitor.demo_occupancy()
