@@ -17,7 +17,6 @@ class ApplianceScheduling:
         scheduler = Scheduler([schedule_1, schedule_2], home_thermostat)
 
         print("Applying active schedule...")
-        scheduler.apply_schedule(datetime.now().time())
         
         response = ""
         while response != "q":
