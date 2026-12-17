@@ -8,6 +8,7 @@ def main():
     print("Do you want:\n 1. Home Security\n 2. Fire Safety\n 3. Appliance Scheduling\n 4. Occupancy Detection")
     response = input("Enter the number of your choice: ")
 
+    print("\n----------------------------------------------------\n")
     if response == "1":
         print("You selected Home Security.")
         security_system.example_feature()
