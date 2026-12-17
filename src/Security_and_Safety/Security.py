@@ -78,7 +78,7 @@ class securitySensors:
                 self.soundAlarm()
 
     def example_feature(self):
-        print(f"{self.name} is operational. All sensors are functioning properly.\n Actions: \nMotion Sensor: 'm'\nDoor 1: '1'\nDoor 2: '2'\nWindow 1: 'o'\nWindow 2: 'p'\nOccupant acknowledgment: 'd'\n")
+        print(f"{self.name} is operational. All sensors are functioning properly.\nActions: \n   Motion Sensor: 'm'\n   Door 1: '1'\n   Door 2: '2'\n   Window 1: 'o'\n   Window 2: 'p'\n   Occupant acknowledgment: 'd'\n")
         choice = input("Enter your choice as a string of characters: ")
         choice = choice.lower().strip()
         self.processSensors(choice)

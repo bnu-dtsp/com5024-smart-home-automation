@@ -17,7 +17,6 @@ class ApplianceScheduling:
         scheduler = Scheduler([schedule_1, schedule_2], home_thermostat)
 
         print("Applying active schedule...")
-        scheduler.apply_schedule(datetime.now().time())
         
         response = ""
         while response != "q":
@@ -52,4 +51,4 @@ class ApplianceScheduling:
                 scheduler.delete_schedule(to_delete, datetime.now().time())
                 print(f"Deleted schedule '{to_delete}'")
 
-        print("Exited")
+        print("Exited appliance scheduling")
