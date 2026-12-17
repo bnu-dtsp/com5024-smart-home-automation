@@ -52,4 +52,4 @@ class ApplianceScheduling:
                 scheduler.delete_schedule(to_delete, datetime.now().time())
                 print(f"Deleted schedule '{to_delete}'")
 
-        print("Exited")
+        print("Exited appliance scheduling")
