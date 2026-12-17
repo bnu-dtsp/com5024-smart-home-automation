@@ -10,6 +10,7 @@ def main():
 
     if response == "1":
         print("You selected Home Security.")
+        security_system.example_feature()
     elif response == "2":
         print("You selected Fire Safety.")
         FireSafetySystem.demo_fire_safety()
@@ -25,4 +26,3 @@ if __name__ == "__main__":
     security_system = Security.securitySensors(name="My Home Security System")
 
     main()
-    security_system.example_feature()
