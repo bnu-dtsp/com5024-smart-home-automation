@@ -1,7 +1,7 @@
 import src.Security_and_Safety.Security as Security
+from src.fire_safety.fire_safety import FireSafetySystem
 from src.appliance_scheduling.appliance_scheduling import ApplianceScheduling
 from src.occupancy_monitoring.occupancy_monitor import OccupancyMonitor
-
 
 def main():
     print("Hello from com5024-smart-home-automation!")
@@ -12,7 +12,7 @@ def main():
         print("You selected Home Security.")
     elif response == "2":
         print("You selected Fire Safety.")
-        # functionality related to Fire Safety
+        FireSafetySystem.demo_fire_safety()
     elif response == "3":
         print("You selected Appliance Scheduling.")
         ApplianceScheduling.demo_appliance_scheduling()
